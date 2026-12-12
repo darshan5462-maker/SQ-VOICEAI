@@ -1,0 +1,37 @@
+:root {
+  --white: #ffffff;
+  --bg: #f5f7fa;
+  --bg2: #eef1f6;
+  --surface: #ffffff;
+  --border: #e2e8f0;
+  --border2: #cbd5e1;
+  --text: #0f172a;
+  --text2: #475569;
+  --text3: #94a3b8;
+  --text4: #cbd5e1;
+  --blue: #1d6fe8;
+  --blue2: #2d7ff9;
+  --blue-lt: #eff6ff;
+  --blue-md: #bfdbfe;
+  --teal: #0891b2;
+  --teal-lt: #ecfeff;
+  --green: #059669;
+  --green-lt: #ecfdf5;
+  --green-md: #a7f3d0;
+  --red: #dc2626;
+  --red-lt: #fef2f2;
+  --red-md: #fecaca;
+  --orange: #d97706;
+  --orange-lt: #fffbeb;
+  --orange-md: #fde68a;
+  --purple: #7c3aed;
+  --purple-lt: #f5f3ff;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.1), 0 4px 8px rgba(0, 0, 0, 0.04);
+  --font-sans: 'Sora', system-ui, sans-serif;
+  --font-serif: 'Lora', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}

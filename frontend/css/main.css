@@ -1,0 +1,55 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.deco-cross {
+  position: fixed;
+  top: 80px;
+  right: -40px;
+  width: 200px;
+  height: 200px;
+  opacity: 0.04;
+  pointer-events: none;
+}
+
+.muted-note {
+  font-size: 0.7rem;
+  color: var(--text2);
+  line-height: 1.8;
+}
+
+.hint-box {
+  font-size: 0.62rem;
+  color: var(--text3);
+  font-family: var(--font-mono);
+  line-height: 1.7;
+  padding: 8px;
+  background: var(--orange-lt);
+  border: 1px solid var(--orange-md);
+  border-radius: 7px;
+}

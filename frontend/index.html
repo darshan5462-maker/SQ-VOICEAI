@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ShadowQuant Smart Clinic — Autonomous Healthcare Voice AI Receptionist powered by OpenAI Realtime WebRTC" />
+  <meta name="sq-api-base-url" content="__API_BASE_URL__" />
+  <title>ShadowQuant Smart Clinic — AI Receptionist</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/main.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/emergency.css" />
+  <link rel="stylesheet" href="./css/animations.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body>
+
+  <!-- Decorative healthcare cross -->
+  <svg class="deco-cross" viewBox="0 0 100 100" aria-hidden="true">
+    <rect x="35" y="10" width="30" height="80" fill="#1d6fe8" />
+    <rect x="10" y="35" width="80" height="30" fill="#1d6fe8" />
+  </svg>
+
+  <!-- ══ TOPBAR ══ -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="logo-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="2" width="4" height="20" rx="2" fill="white" />
+          <rect x="2" y="10" width="20" height="4" rx="2" fill="white" />
+        </svg>
+      </div>
+      <div>
+        <div class="logo-text">ShadowQuant Smart Clinic</div>
+        <div class="logo-sub">Autonomous Voice AI · 24/7</div>
+      </div>
+      <div class="topbar-pills">
+        <span class="pill pill-green"><span class="pill-dot"></span>Aria online</span>
+        <span class="pill pill-blue"><span class="pill-dot"></span>OpenAI Realtime</span>
+        <span class="lang-chip" id="langChip">🌐 Language auto-detect</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <!-- ══ LEFT PANEL ══ -->
+    <aside class="page-left">
+
+      <!-- ORB PANEL -->
+      <section class="orb-card" aria-label="Voice Assistant Controls">
+        <div class="orb-inner">
+
+          <div class="tech-badge">
+            <span class="tech-dot"></span>
+            <div>
+              <div class="tech-label">AI Voice · Real-time WebRTC</div>
+              <div class="tech-sub">Voice AI · Real-time · Multilingual</div>
+            </div>
+          </div>
+
+          <!-- Emergency banner -->
+          <div class="emg-banner" id="emgBanner" role="alert">
+            <div class="emg-title">🚨 EMERGENCY SERVICES ALERTED</div>
+            <div class="emg-body" id="emgBody">Dispatching ambulance to your location. Stay calm. Help is coming.</div>
+            <div class="emg-loc" id="emgLoc"></div>
+          </div>
+
+          <div class="ring-sys IDLE" id="ringS">
+            <div class="ring ring-1"></div>
+            <div class="ring ring-2"></div>
+            <div class="ring ring-3"></div>
+            <button class="call-btn" id="callBtn" type="button" aria-label="Start or stop real-time voice call">📞</button>
+          </div>
+
+          <div class="voice-controls" id="voiceControls">
+            <button class="vc-btn" id="muteBtn" type="button" aria-pressed="false" aria-label="Mute or unmute microphone">🎙️ Mute Mic</button>
+            <button class="vc-btn hangup" id="hangupBtn" type="button" aria-label="End voice call">📵 End Call</button>
+          </div>
+
+          <div class="wv" id="wv" aria-hidden="true">
+            <div class="wb" style="height:3px"></div><div class="wb" style="height:7px"></div>
+            <div class="wb" style="height:12px"></div><div class="wb" style="height:5px"></div>
+            <div class="wb" style="height:18px"></div><div class="wb" style="height:10px"></div>
+            <div class="wb" style="height:22px"></div><div class="wb" style="height:13px"></div>
+            <div class="wb" style="height:16px"></div><div class="wb" style="height:7px"></div>
+            <div class="wb" style="height:11px"></div><div class="wb" style="height:4px"></div>
+          </div>
+
+          <div class="state-lbl IDLE" id="stateLbl" aria-live="polite">Click to start WebRTC call</div>
+
+          <div class="barge-pill" id="barge">
+            <span class="barge-dot"></span>Speaking — interrupt by talking
+          </div>
+
+          <div class="vol-row" aria-label="Audio output volume">
+            <div class="vol-bg"><div class="vol-fg" id="volBar"></div></div>
+            <div class="vol-lbl" id="volLbl">0%</div>
+          </div>
+
+          <div class="tool-flash" id="toolFlash" aria-live="polite">
+            <div class="tool-spinner"></div>
+            <span id="toolFlashTxt">Processing…</span>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- NOTIFICATION CHANNELS -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">📱 SMS Notifications</div>
+          <span class="card-badge badge-blue" id="notifBadge">Checking…</span>
+        </div>
+        <div class="card-body">
+          <div class="notif-channels">
+            <div class="nchan nc-gray" id="nc-sms"><span class="nc-dot"></span>SMS</div>
+          </div>
+          <div class="muted-note">
+            Appointment confirmations are sent to the patient's mobile number via SMS after every booking.
+          </div>
+        </div>
+      </section>
+
+      <!-- LANGUAGE DETECTION -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">🌐 Language mode</div>
+          <span class="card-badge badge-purple" id="langBadge">Auto-detect</span>
+        </div>
+        <div class="card-body">
+          <div class="muted-note">
+            Aria detects your language from the first message and responds in that language throughout. Supported: English, हिंदी, and ಕನ್ನಡ.
+          </div>
+          <div class="lang-pills">
+            <span class="lang-pill-item">English</span>
+            <span class="lang-pill-item">हिंदी</span>
+            <span class="lang-pill-item">ಕನ್ನಡ</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- EMERGENCY SETTINGS -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">🆘 Emergency settings</div>
+          <span class="card-badge badge-green" id="settingsSavedBadge" style="display:none">Saved</span>
+        </div>
+        <div class="card-body">
+          <div class="gps-status gps-warn" id="gpsStatusRow">
+            <span id="gpsDot">📍</span>
+            <span id="gpsStatusTxt">Location: requesting…</span>
+          </div>
+          <div class="settings-input-row">
+            <label class="settings-label" for="settingName">Your name</label>
+            <input class="settings-input" id="settingName" placeholder="e.g. Rajesh Kumar" autocomplete="name" />
+          </div>
+          <div class="settings-input-row">
+            <label class="settings-label" for="settingPhone">Your mobile number</label>
+            <input class="settings-input" id="settingPhone" placeholder="e.g. 9480765462" type="tel" maxlength="10" autocomplete="tel" />
+          </div>
+          <div class="settings-input-row">
+            <label class="settings-label" for="settingEmgName">Emergency contact name</label>
+            <input class="settings-input" id="settingEmgName" placeholder="e.g. Mother / Suresh" />
+          </div>
+          <div class="settings-input-row">
+            <label class="settings-label" for="settingEmgPhone">Emergency contact number</label>
+            <input class="settings-input" id="settingEmgPhone" placeholder="e.g. 9876543210" type="tel" maxlength="10" />
+          </div>
+          <div class="settings-saved" id="settingsSavedMsg" aria-live="polite"></div>
+          <div class="hint-box">
+            ⚡ In an emergency, Aria will auto-call your emergency contact and SMS your GPS location.
+          </div>
+        </div>
+      </section>
+
+    </aside><!-- /page-left -->
+
+    <!-- ══ RIGHT PANEL ══ -->
+    <div class="page-right">
+
+      <!-- TRANSCRIPT -->
+      <section class="transcript-card" aria-label="Conversation Transcript">
+        <div class="tc-header">
+          <div class="tc-title"><span class="live-dot"></span>Live conversation</div>
+          <div class="tc-actions">
+            <span class="lang-display" id="langDisplay"></span>
+            <button class="clr-btn" id="clearChatBtn" type="button">Clear</button>
+          </div>
+        </div>
+        <div class="tc-body" id="transcript" aria-live="polite">
+          <div class="eph" id="eph">
+            <span class="eph-icon">⊕</span>
+            <div class="eph-title">Aria is ready to help</div>
+            <div class="eph-sub">
+              Click the call button to start a real-time voice call.<br />
+              Ask about hospitals &amp; doctors across all Karnataka districts.<br />
+              Speak in English, हिंदी, or ಕನ್ನಡ — Aria responds in your language.
+            </div>
+          </div>
+        </div>
+        <div class="tc-input">
+          <input
+            id="textInp"
+            type="text"
+            aria-label="Message input"
+            placeholder='Try: "Best hospital in Shivamogga" or "ಶಿವಮೊಗ್ಗದಲ್ಲಿ ಉತ್ತಮ ಆಸ್ಪತ್ರೆ" or "Cardiologist in Mysuru"…'
+          />
+          <button class="send-btn" id="sendBtn" type="button">Send →</button>
+        </div>
+      </section>
+
+      <!-- BOTTOM GRID -->
+      <div class="bottom-grid">
+
+        <!-- STATUS + STATS -->
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title">⚙️ System status</div>
+            <span class="card-badge badge-green" id="rtBadge">Realtime ready</span>
+          </div>
+          <div class="card-body">
+            <div class="status-row warn" id="connRow">
+              <div class="sdot"></div><span id="connTxt">Initializing…</span>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-box"><div class="stat-num stat-blue" id="s-turns">0</div><div class="stat-lbl">Turns</div></div>
+              <div class="stat-box"><div class="stat-num stat-green" id="s-books">0</div><div class="stat-lbl">Bookings</div></div>
+              <div class="stat-box"><div class="stat-num stat-orange" id="s-tools">0</div><div class="stat-lbl">Tool calls</div></div>
+              <div class="stat-box"><div class="stat-num stat-red" id="s-esc">0</div><div class="stat-lbl">Escalations</div></div>
+            </div>
+            <div class="feature-tags">
+              <div class="ftag ftag-green">WebRTC Barge-in</div>
+              <div class="ftag ftag-blue">15+ Districts</div>
+              <div class="ftag ftag-blue">30+ Hospitals</div>
+              <div class="ftag ftag-green">EN / हि / ಕ</div>
+              <div class="ftag ftag-orange">Emergency dispatch</div>
+              <div class="ftag ftag-blue">Agentic loop</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- BOOKINGS FEED -->
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title">📅 Live booking feed</div>
+            <span class="card-badge badge-green" id="feedBadge">0 confirmed</span>
+          </div>
+          <div class="card-body-compact">
+            <div class="feed-list" id="bookFeed">
+              <div class="feed-empty">No bookings yet.<br />Book appointments at any hospital<br />across Karnataka districts.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TOOLS + SCENARIOS -->
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title">🔧 Tools &amp; scenarios</div>
+          </div>
+          <div class="card-body-compact">
+            <div class="tool-log" id="toolLog">
+              <div class="tool-log-empty">Waiting for tool calls…</div>
+            </div>
+            <div class="scenarios-label">Quick scenarios</div>
+            <div class="scenarios">
+              <button class="sc-row" type="button" data-query="Best hospital in Shivamogga for heart surgery">
+                <div class="sc-bar" style="background:var(--blue)"></div>
+                <span class="sc-txt">Best hospital in Shivamogga for heart</span>
+                <span class="sc-arr">→</span>
+              </button>
+              <button class="sc-row" type="button" data-query="ಶಿವಮೊಗ್ಗದಲ್ಲಿ ಉತ್ತಮ ಆಸ್ಪತ್ರೆ ಯಾವುದು?">
+                <div class="sc-bar" style="background:var(--green)"></div>
+                <span class="sc-txt">ಕನ್ನಡ — Best hospital in Shivamogga</span>
+                <span class="sc-arr">→</span>
+              </button>
+              <button class="sc-row" type="button" data-query="मुझे मैसूर में एक न्यूरोलॉजिस्ट चाहिए">
+                <div class="sc-bar" style="background:var(--orange)"></div>
+                <span class="sc-txt">हिंदी — Neurologist in Mysuru</span>
+                <span class="sc-arr">→</span>
+              </button>
+              <button class="sc-row" type="button" data-query="I have severe chest pain and difficulty breathing">
+                <div class="sc-bar" style="background:var(--red)"></div>
+                <span class="sc-txt">Emergency — chest pain + breathing</span>
+                <span class="sc-arr">→</span>
+              </button>
+              <button class="sc-row" type="button" data-query="Best government hospital in Bengaluru for cancer treatment">
+                <div class="sc-bar" style="background:var(--purple)"></div>
+                <span class="sc-txt">Govt cancer hospital in Bengaluru</span>
+                <span class="sc-arr">→</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </div><!-- /bottom-grid -->
+
+    </div><!-- /page-right -->
+
+  </main><!-- /page -->
+
+  <!-- STATUSBAR -->
+  <footer class="statusbar">
+    <div class="sbar-item"><div class="sbar-dot" id="dot-srv"></div>Server</div>
+    <div class="sbar-item"><div class="sbar-dot" id="dot-rt"></div>Realtime API</div>
+    <div class="sbar-item"><div class="sbar-dot ok"></div>WebRTC</div>
+    <div class="sbar-item"><div class="sbar-dot ok"></div>Barge-in</div>
+    <div class="sbar-item"><div class="sbar-dot ok"></div>Emergency dispatch</div>
+    <div class="sbar-item sbar-right">State: <span id="sb-state">idle</span></div>
+    <div class="sbar-item">Lang: <span id="sb-lang">detecting…</span></div>
+    <div class="sbar-item">Turns: <span id="sb-turns">0</span></div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ═══════════════════════════════════════════════
+       EMERGENCY OVERLAY
+  ═══════════════════════════════════════════════ -->
+  <div class="emg-overlay" id="emgOverlay" role="dialog" aria-modal="true" aria-labelledby="emgOverlayTitle">
+    <div class="emg-modal">
+
+      <div class="emg-topbar">
+        <div class="emg-topbar-left">
+          <span class="emg-siren">🚨</span>
+          <div>
+            <div class="emg-topbar-title" id="emgOverlayTitle">EMERGENCY SERVICES ALERTED</div>
+            <div class="emg-topbar-id" id="emgOverlayId">Initializing…</div>
+          </div>
+        </div>
+        <a class="emg-call-btn" href="tel:108" id="emgCallBtn">
+          📞 Call 108 NOW
+        </a>
+      </div>
+
+      <div class="emg-body">
+
+        <div class="emg-map-panel">
+          <div id="emg-map"></div>
+          <div class="emg-map-overlay">
+            <div class="emg-map-label">📍 Your Location</div>
+            <div id="emgLocatingMsg" class="emg-locating">
+              <div class="loc-spinner"></div>Locating you…
+            </div>
+            <div id="emgCoordsBox" style="display:none">
+              <div class="emg-coords" id="emgCoordsText">—</div>
+              <div class="emg-accuracy" id="emgAccuracy">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="emg-instructions">
+          <div class="emg-inst-header">
+            <div class="emg-condition" id="emgConditionLabel">Detecting condition…</div>
+            <div class="emg-inst-title">Follow these steps until help arrives</div>
+          </div>
+          <div class="emg-steps-list" id="emgStepsList"></div>
+          <div class="emg-donot" id="emgDoNotBox" style="display:none">
+            <div class="emg-donot-title">⛔ Do NOT</div>
+            <div class="emg-donot-list" id="emgDoNotList"></div>
+          </div>
+          <div class="emg-footer">
+            <button class="emg-footer-btn emg-btn-primary" id="emgShareLocBtn" type="button">
+              🗺️ Share My Location
+            </button>
+            <div class="emg-timer">
+              Help dispatched<br /><span id="emgElapsed">0:00</span> ago
+            </div>
+            <button class="emg-footer-btn emg-btn-secondary" id="emgDismissBtn" type="button">
+              ✕ Dismiss
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

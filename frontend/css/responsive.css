@@ -1,0 +1,75 @@
+@media (max-width: 1024px) {
+  .page {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+
+  .bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 800px) {
+  .emg-body {
+    grid-template-columns: 1fr;
+    grid-template-rows: 260px 1fr;
+  }
+
+  .emg-instructions {
+    border-left: none;
+    border-top: 1px solid rgba(220, 38, 38, 0.2);
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar-inner {
+    padding: 0 14px;
+    height: 60px;
+  }
+
+  .topbar-pills {
+    display: none;
+  }
+
+  .page {
+    padding: 12px;
+    gap: 14px;
+  }
+
+  .orb-inner {
+    padding: 20px 16px;
+  }
+
+  .transcript-card {
+    min-height: 420px;
+  }
+
+  .tc-input {
+    padding: 10px 12px;
+  }
+
+  .statusbar {
+    padding: 8px 14px;
+    gap: 10px;
+  }
+
+  .sbar-right {
+    margin-left: 0;
+  }
+
+  .emg-topbar {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .emg-call-btn {
+    padding: 8px 14px;
+    font-size: 0.78rem;
+  }
+
+  .toast {
+    right: 12px;
+    left: 12px;
+    max-width: none;
+  }
+}

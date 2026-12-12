@@ -1,0 +1,333 @@
+/* ═══════════════════════════════════════════════
+   EMERGENCY OVERLAY — Full screen modal
+═══════════════════════════════════════════════ */
+.emg-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(10, 5, 5, 0.92);
+  backdrop-filter: blur(6px);
+  display: none;
+  flex-direction: column;
+  animation: fadeIn 0.3s ease;
+}
+
+.emg-overlay.active {
+  display: flex;
+}
+
+.emg-modal {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0;
+  overflow: hidden;
+}
+
+.emg-topbar {
+  background: linear-gradient(90deg, #7f0000, #dc2626, #7f0000);
+  background-size: 200% 100%;
+  animation: emgPulseBar 1.5s ease infinite;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.emg-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.emg-siren {
+  font-size: 1.6rem;
+  animation: sirenBlink 0.5s step-end infinite;
+}
+
+.emg-topbar-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  font-family: var(--font-sans);
+  letter-spacing: 0.03em;
+}
+
+.emg-topbar-id {
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-family: var(--font-mono);
+  margin-top: 2px;
+}
+
+.emg-call-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  color: #dc2626;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+  animation: callPulse 1s ease infinite;
+  text-decoration: none;
+}
+
+.emg-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  overflow: hidden;
+}
+
+.emg-map-panel {
+  position: relative;
+  background: #1a1a2e;
+}
+
+#emg-map {
+  width: 100%;
+  height: 100%;
+}
+
+.emg-map-overlay {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 500;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(220, 38, 38, 0.4);
+  border-radius: 10px;
+  padding: 10px 14px;
+  min-width: 200px;
+}
+
+.emg-map-label {
+  font-size: 0.58rem;
+  font-family: var(--font-mono);
+  color: #f87171;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.emg-coords {
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  color: #fff;
+  line-height: 1.6;
+}
+
+.emg-accuracy {
+  font-size: 0.6rem;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+.emg-locating {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.7rem;
+  color: #fbbf24;
+  font-family: var(--font-mono);
+}
+
+.loc-spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(251, 191, 36, 0.3);
+  border-top-color: #fbbf24;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.emg-instructions {
+  background: #0f0f0f;
+  border-left: 1px solid rgba(220, 38, 38, 0.2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.emg-inst-header {
+  padding: 16px 18px 12px;
+  border-bottom: 1px solid rgba(220, 38, 38, 0.15);
+  flex-shrink: 0;
+}
+
+.emg-condition {
+  font-size: 0.62rem;
+  font-family: var(--font-mono);
+  color: #f87171;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.emg-inst-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.3;
+}
+
+.emg-steps-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: #dc2626 #1a1a1a;
+}
+
+.emg-step {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  animation: stepReveal 0.4s ease both;
+}
+
+.emg-step:nth-child(1) { animation-delay: 0.05s; }
+.emg-step:nth-child(2) { animation-delay: 0.1s; }
+.emg-step:nth-child(3) { animation-delay: 0.15s; }
+.emg-step:nth-child(4) { animation-delay: 0.2s; }
+.emg-step:nth-child(5) { animation-delay: 0.25s; }
+.emg-step:nth-child(6) { animation-delay: 0.3s; }
+.emg-step:nth-child(7) { animation-delay: 0.35s; }
+
+.emg-step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #dc2626, #7f0000);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.emg-step-txt {
+  font-size: 0.78rem;
+  color: #e2e8f0;
+  line-height: 1.6;
+}
+
+.emg-donot {
+  padding: 12px 18px;
+  border-top: 1px solid rgba(220, 38, 38, 0.15);
+  flex-shrink: 0;
+  background: rgba(220, 38, 38, 0.06);
+}
+
+.emg-donot-title {
+  font-size: 0.58rem;
+  font-family: var(--font-mono);
+  color: #f87171;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.emg-donot-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.emg-donot-item {
+  font-size: 0.68rem;
+  color: #fca5a5;
+  padding: 3px 0;
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+}
+
+.emg-footer {
+  padding: 12px 18px;
+  border-top: 1px solid rgba(220, 38, 38, 0.2);
+  background: #0a0a0a;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.emg-footer-btn {
+  flex: 1;
+  min-width: 120px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.78rem;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: all 0.2s;
+  text-align: center;
+}
+
+.emg-btn-primary {
+  background: #dc2626;
+  color: #fff;
+}
+
+.emg-btn-primary:hover {
+  background: #b91c1c;
+}
+
+.emg-btn-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.emg-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.emg-timer {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: #94a3b8;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.emg-timer span {
+  color: #f87171;
+  font-weight: 600;
+}
+
+.emg-map-marker {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #dc2626;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 6px rgba(220, 38, 38, 0.3), 0 0 0 12px rgba(220, 38, 38, 0.15);
+  animation: pulse 1.5s ease infinite;
+}

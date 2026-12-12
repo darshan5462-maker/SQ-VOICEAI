@@ -1,0 +1,141 @@
+/* ── KEYFRAMES ── */
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.7); }
+}
+
+@keyframes ringFloat {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.03); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes lisRing {
+  from { opacity: 0.3; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1.1); }
+}
+
+@keyframes spkRing {
+  from { opacity: 0.2; transform: scale(0.92); }
+  to { opacity: 0.9; transform: scale(1.12); }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+@keyframes emergRing {
+  from { opacity: 0.4; transform: scale(0.88); }
+  to { opacity: 1; transform: scale(1.15); }
+}
+
+@keyframes emergPulse {
+  from { box-shadow: 0 4px 20px rgba(220, 38, 38, 0.4); }
+  to { box-shadow: 0 4px 40px rgba(220, 38, 38, 0.9); }
+}
+
+@keyframes waveA {
+  0%, 100% { height: 3px; }
+  50% { height: 24px; }
+}
+
+@keyframes emergBorder {
+  from { border-color: var(--red); }
+  to { border-color: #fca5a5; }
+}
+
+@keyframes msgIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dotBounce {
+  0%, 100% { opacity: 0.3; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-3px); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes emgPulseBar {
+  0%, 100% { background-position: 0%; }
+  50% { background-position: 100%; }
+}
+
+@keyframes sirenBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes callPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+@keyframes stepReveal {
+  from { opacity: 0; transform: translateX(12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ── STATE ANIMATION BINDINGS ── */
+.ring-sys.CONNECTING .ring {
+  border-color: rgba(217, 119, 6, 0.4);
+  animation: ringFloat 0.9s ease-in-out infinite;
+}
+
+.ring-sys.CONNECTING .call-btn {
+  background: linear-gradient(145deg, var(--orange), #b45309);
+  animation: spin 1s linear infinite;
+}
+
+.ring-sys.LISTENING .ring {
+  border-color: rgba(220, 38, 38, 0.5);
+  animation: lisRing 0.4s ease-in-out infinite alternate;
+}
+
+.ring-sys.LISTENING .call-btn {
+  background: linear-gradient(145deg, var(--red), #b91c1c);
+}
+
+.ring-sys.SPEAKING .ring {
+  border-color: rgba(5, 150, 105, 0.45);
+  animation: spkRing 0.35s ease-in-out infinite alternate;
+}
+
+.ring-sys.SPEAKING .call-btn {
+  background: linear-gradient(145deg, var(--green), var(--teal));
+}
+
+.ring-sys.ACTIVE .ring {
+  border-color: rgba(124, 58, 237, 0.35);
+  animation: ringFloat 1.8s ease-in-out infinite;
+}
+
+.ring-sys.ACTIVE .call-btn {
+  background: linear-gradient(145deg, var(--purple), var(--blue));
+  animation: breathe 2s ease-in-out infinite;
+}
+
+.ring-sys.EMERGENCY .ring {
+  border-color: rgba(220, 38, 38, 0.8);
+  animation: emergRing 0.3s ease-in-out infinite alternate;
+}
+
+.ring-sys.EMERGENCY .call-btn {
+  background: linear-gradient(145deg, #991b1b, var(--red));
+  animation: emergPulse 0.5s ease-in-out infinite alternate;
+}
+
+.wv.on .wb:nth-child(odd) {
+  animation: waveA 0.5s ease-in-out infinite;
+}
+
+.wv.on .wb:nth-child(even) {
+  animation: waveA 0.5s ease-in-out infinite 0.15s;
+}
